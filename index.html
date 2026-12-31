@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 • ENG</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Syne:wght@700;800&display=swap');
+:root{
+  --bg:#0b1020;
+  --card:rgba(20,30,58,.86);
+  --gold:#ffd166;
+  --cyan:#4cc9f0;
+  --pink:#ff70a6;
+  --ink:#f8fafc;
+  --muted:#b8c7e0;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(76,201,240,.22), transparent 42%),
+    radial-gradient(circle at 85% 20%, rgba(255,112,166,.2), transparent 45%),
+    linear-gradient(160deg,#090d1a 0%,var(--bg) 55%,#121933 100%);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+#fx{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:2;
+}
+.marquee{
+  background:linear-gradient(90deg,rgba(255,209,102,.14),rgba(76,201,240,.14),rgba(255,112,166,.14));
+  border-bottom:1px solid rgba(255,255,255,.12);
+  overflow:hidden;
+  white-space:nowrap;
+  position:relative;
+  z-index:3;
+}
+.marquee-track{
+  display:inline-flex;
+  gap:28px;
+  padding:10px 0;
+  font-family:'Syne','Cairo',sans-serif;
+  font-weight:800;
+  letter-spacing:1.5px;
+  color:var(--gold);
+  animation:scroll 18s linear infinite;
+}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.wrap{max-width:860px;margin:auto;padding:24px 16px 72px;position:relative;z-index:3}
+.hero{text-align:center;padding:34px 12px 18px}
+.pill{
+  display:inline-block;
+  padding:6px 18px;
+  border-radius:99px;
+  border:1px solid rgba(76,201,240,.45);
+  background:rgba(76,201,240,.1);
+  color:var(--cyan);
+  font-size:13px;
+  font-weight:700;
+}
+h1{
+  margin:16px 0 8px;
+  font-size:clamp(30px,7vw,54px);
+  line-height:1.3;
+  background:linear-gradient(90deg,#fff,var(--gold),var(--pink),var(--cyan),#fff);
+  background-size:240% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:shine 6s linear infinite;
+}
+@keyframes shine{to{background-position:240% center}}
+.sub{color:var(--muted);font-size:15px;margin:0}
+.banner-pop{
+  margin:18px auto 0;
+  max-width:680px;
+  padding:16px 20px;
+  border-radius:20px;
+  background:linear-gradient(135deg,rgba(255,209,102,.18),rgba(255,112,166,.18));
+  border:1px solid rgba(255,209,102,.45);
+  font-family:'Syne','Cairo',sans-serif;
+  font-size:clamp(20px,5vw,32px);
+  font-weight:800;
+  color:#fff;
+  text-shadow:0 0 22px rgba(255,209,102,.55);
+  display:none;
+}
+.banner-pop.show{display:block;animation:zoom .45s ease}
+@keyframes zoom{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.card{
+  background:var(--card);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:26px;
+  padding:24px;
+  margin:22px auto;
+  max-width:740px;
+  box-shadow:0 18px 44px rgba(0,0,0,.35);
+}
+h2{margin:0 0 16px;text-align:center;color:var(--gold);font-size:22px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr}
+.box{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;
+  padding:14px 6px;
+  text-align:center;
+}
+.num{font-size:clamp(24px,6vw,34px);font-weight:900;color:#fff}
+.lbl{font-size:11px;color:var(--cyan);letter-spacing:1px;margin-top:2px}
+.center{text-align:center}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.btn{
+  border:0;
+  border-radius:99px;
+  padding:12px 22px;
+  font:800 14px 'Cairo',sans-serif;
+  cursor:pointer;
+  background:linear-gradient(135deg,var(--gold),var(--pink));
+  color:#0c1122;
+  box-shadow:0 8px 24px rgba(255,112,166,.25);
+}
+.btn.alt{
+  background:rgba(76,201,240,.16);
+  color:#fff;
+  border:1px solid rgba(76,201,240,.45);
+  box-shadow:none;
+}
+.btn:active{transform:scale(.97)}
+.envelope{
+  width:185px;height:116px;
+  margin:14px auto 14px;
+  position:relative;
+  cursor:pointer;
+  border-radius:14px;
+  background:linear-gradient(145deg,#ff70a6,#ff9770);
+  box-shadow:0 12px 28px rgba(255,112,166,.3);
+}
+.envelope:before{
+  content:"";
+  position:absolute;inset:0;
+  background:rgba(255,255,255,.26);
+  clip-path:polygon(0 0,50% 60%,100% 0);
+  border-radius:14px;
+}
+.envelope:after{
+  content:"✨";
+  position:absolute;top:40px;left:0;right:0;
+  text-align:center;font-size:28px;
+}
+.message{
+  display:none;
+  white-space:pre-line;
+  line-height:2.15;
+  font-size:16px;
+  text-align:right;
+  background:rgba(255,255,255,.05);
+  border:1px dashed rgba(255,209,102,.6);
+  border-radius:18px;
+  padding:22px;
+  color:#fff;
+}
+.message.show{display:block;animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.footer{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>HAPPY NEW YEAR 2027 ✨</span>
+    <span>ENG. HOSSAM • 2027 🎆</span>
+    <span>NEW CHAPTER • NEW WINS 🌟</span>
+    <span>HAPPY NEW YEAR 2027 ✨</span>
+    <span>ENG. HOSSAM • 2027 🎆</span>
+    <span>NEW CHAPTER • NEW WINS 🌟</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="pill">EDITION • 2027</span>
+    <h1>بشمهندس حسام ✨</h1>
+    <p class="sub">Happy New Year • سنة جديدة مليانة إنجازات</p>
+    <div class="banner-pop" id="nyBanner">🎆 HAPPY NEW YEAR 2027 • أحلى هندسة 🎆</div>
+  </header>
+
+  <section class="card">
+    <h2>العد التنازلي لـ 2027 ⏳</h2>
+    <div class="timer">
+      <div class="box"><div class="num" id="d">00</div><div class="lbl">DAYS</div></div>
+      <div class="box"><div class="num" id="h">00</div><div class="lbl">HOURS</div></div>
+      <div class="box"><div class="num" id="m">00</div><div class="lbl">MIN</div></div>
+      <div class="box"><div class="num" id="s">00</div><div class="lbl">SEC</div></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="celebrateBtn">إطلاق Happy New Year 🎆</button>
+      <button class="btn alt" id="copyBtn">نسخ الرسالة</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>رسالة ليك 💌</h2>
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="افتح الرسالة"></div>
+    <p class="center" style="font-size:13px;color:var(--muted);margin:0 0 12px">اضغط على الظرف عشان تفتح الرسالة</p>
+    <div class="message" id="message">أغلى بشمهندس حسام
+أغلى هندسة على قلبي💕💕💕🌚
+إن شاء الله السنة دي تحقق فيها كل اللي بتتمناه وتكون سنة مميزة كده في حياتك وتبقى أحسن ما تتمنى كمان😍
+وعايزة أقولك إنك من أحسن الناس اللي دخلت حياتي وإنت ليك طبع كده مميز مختلف عن أي حد Unique يعني فريد من نوعك😂❤️
+Happy new year لأحلى هندسة ✨✨✨
+يا رب السنة دي تكون سنة سعيدة عليك ومميزة عن السنين اللي فاتت وتحقق فيها حاجات نفسك تحققها وأكتر كمان عايزاك تعرف إنك قد أي حاجة وهتعدي كل اللي إنت قلقان منه خليك بس عندك ثقة في نفسك وفي ربنا وإن شاء الله كله هيبقى حلو زيك😍
+وواثقة كمان إنك هتحقق حاجة كبيرة لأنك قدها وتستاهل❣️✨
+يعني إنت عارف إني مش بعرف أقول كلام حلو قد كده يعني بس عايزاك تعرف إن إنت غالي ومميز في حياتي 💗💗
+ولو جه يوم وإحنا مش في حياة بعض هفضل دايماً فاكراك وأكيد يعني إنت كمان هتفضل فاكرني مش محتاجة كلام يعني😂🙄
+وإن شاء الله سنين الجامعة دي تعدي حلوة ومفرحاك وتتخرج منها على خير وتكون شخصية ناجحة كده أومال🌚😂
+وهقول حاجة أخيرة برضو إنت أحسن حاجة طلعت بيها من الجامعة دي 💕🫂</div>
+  </section>
+
+  <div class="footer">Happy New Year 2027 • Best Engineering Chapter</div>
+</div>
+
+<script>
+const target = new Date('2027-01-01T00:00:00').getTime();
+function tick(){
+  const diff = Math.max(0, target - Date.now());
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('d').textContent = String(d).padStart(2,'0');
+  document.getElementById('h').textContent = String(h).padStart(2,'0');
+  document.getElementById('m').textContent = String(m).padStart(2,'0');
+  document.getElementById('s').textContent = String(s).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+
+const canvas = document.getElementById('fx');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resize(){canvas.width = innerWidth; canvas.height = innerHeight;}
+resize(); addEventListener('resize', resize);
+
+function burst(){
+  const palette = ['#ffd166','#4cc9f0','#ff70a6','#a7f3d0','#ffffff'];
+  for(let b=0;b<4;b++){
+    const cx = (0.18 + Math.random()*0.64) * canvas.width;
+    const cy = (0.18 + Math.random()*0.38) * canvas.height;
+    for(let i=0;i<36;i++){
+      const ang = (Math.PI*2*i)/36 + Math.random()*0.2;
+      const spd = 2 + Math.random()*5;
+      particles.push({
+        x:cx, y:cy,
+        vx:Math.cos(ang)*spd, vy:Math.sin(ang)*spd,
+        life:65 + Math.random()*25,
+        color:palette[Math.floor(Math.random()*palette.length)],
+        r:2 + Math.random()*2.5
+      });
+    }
+  }
+}
+(function loop(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles = particles.filter(p => p.life > 0);
+  for(const p of particles){
+    p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.life--;
+    ctx.globalAlpha = Math.max(0, p.life/80);
+    ctx.fillStyle = p.color;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+  }
+  requestAnimationFrame(loop);
+})();
+
+function celebrate(){
+  document.getElementById('nyBanner').classList.add('show');
+  burst();
+}
+document.getElementById('celebrateBtn').addEventListener('click', celebrate);
+
+function openLetter(){
+  const msg = document.getElementById('message');
+  msg.classList.add('show');
+  celebrate();
+}
+const env = document.getElementById('envelope');
+env.addEventListener('click', openLetter);
+env.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openLetter(); } });
+
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const text = document.getElementById('message').innerText;
+  try{ await navigator.clipboard.writeText(text); }catch(e){}
+  const btn = document.getElementById('copyBtn');
+  btn.textContent = 'تم النسخ ✓';
+  setTimeout(()=>btn.textContent='نسخ الرسالة', 1800);
+});
+</script>
+</body>
+</html>
